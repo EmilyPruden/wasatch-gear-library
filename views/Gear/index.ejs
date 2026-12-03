@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!-- Top Start: everything from here through the Nav -->
+<%- include("partials/layout/top.ejs") %>
+<!-- Top End -->
+
+<!-- Page Header Start -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h1 class="h3 mb-0">Gear Catalog</h1>
+    <p class="text-muted mb-0">10 item(s)</p>
+  </div>
+  
+    <a class="btn btn-primary" href="/gear/new">+ Add Gear</a>
+  
+</div>
+<!-- Page Header End -->
+
+<div class="mb-3">
+  <a href="gear.html" class="btn btn-sm btn-secondary">All</a>
+  
+    <a href="gear.html" class="btn btn-sm btn-outline-secondary">Camping</a>
+  
+    <a href="gear.html" class="btn btn-sm btn-outline-secondary">Hiking</a>
+  
+    <a href="gear.html" class="btn btn-sm btn-outline-secondary">Safety</a>
+  
+    <a href="gear.html" class="btn btn-sm btn-outline-secondary">Water</a>
+  
+    <a href="gear.html" class="btn btn-sm btn-outline-secondary">Winter</a>
+  
+</div>
+
+  <div class="table-responsive">
+    <table class="table table-hover align-middle bg-white shadow-sm">
+      <thead class="table-light"><tr><th>Name</th><th>Category</th><th>Condition</th><th>Daily fee</th><th>Status</th></tr></thead>
+      <tbody>
+
+        <% gearList.forEach(function (gear) { %>
+        <tr>
+        <td><a href="/gear/<%= gear.id %>"><%= gear.name %></a></td>
+        <td><%= gear.category %></td>
+        <td><%= gear.condition %></td>
+        <td>$<%= Number(gear.dailyFee).toFixed(2) %></td>
+        <td>
+            <% if (checkedOutIds.includes(gear.id)) { %>
+            <span class="badge bg-secondary">Checked out</span>
+            <% } else { %>
+            <span class="badge bg-success">Available</span>
+            <% } %>
+        </td>
+        </tr>
+        <% }) %>
+        
+      </tbody>
+    </table>
+  </div>
+
+<!-- Bottom Start -->
+<%- include("partials/layout/bottom.ejs") %>
+<!-- Bottom End -->
+

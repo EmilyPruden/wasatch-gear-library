@@ -1,23 +1,5 @@
 <!DOCTYPE html>
-<%- include("views/partials/layout/top.ejs") %>
-
-<!-- Nav Start -->
-<nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
-  <div class="container">
-    <a class="navbar-brand fw-bold" href="index.html">&#9650; Wasatch Gear Library</a>
-    <ul class="navbar-nav ms-auto flex-row gap-3">
-      <li class="nav-item"><a class="nav-link" href="gear.html">Gear</a></li>
-      <li class="nav-item"><a class="nav-link" href="members.html">Members</a></li>
-      <li class="nav-item"><a class="nav-link" href="checkouts.html">Checkouts</a></li>
-      <li class="nav-item"><a class="btn btn-light btn-sm mt-1" href="checkout-new.html">Check Out Gear</a></li>
-    </ul>
-  </div>
-</nav>
-<!-- Nav End -->
-
-<main class="container py-4 flex-grow-1">
-
-<!-- Top End -->
+<%- include("partials/layout/top.ejs") %>
 
 <div class="p-4 mb-4 rounded-3 bg-white shadow-sm hero">
   <h1 class="h2 fw-bold">Get outside. We've got the gear.</h1>
@@ -34,7 +16,7 @@
     <div class="card shadow-sm h-100 border-primary">
       <div class="card-body">
         <div class="text-muted small text-uppercase">Gear items</div>
-        <div class="display-6 fw-bold text-primary">10</div>
+        <%= gearCount %>
       </div>
     </div>
   </a>
@@ -46,7 +28,7 @@
     <div class="card shadow-sm h-100 border-info">
       <div class="card-body">
         <div class="text-muted small text-uppercase">Members</div>
-        <div class="display-6 fw-bold text-info">5</div>
+        <%= memberCount %>
       </div>
     </div>
   </a>
@@ -57,7 +39,7 @@
     <div class="card shadow-sm h-100 border-warning">
       <div class="card-body">
         <div class="text-muted small text-uppercase">Checked out</div>
-        <div class="display-6 fw-bold text-warning">3</div>
+        <%= checkedOutCount %>
       </div>
     </div>
   </a>
@@ -68,7 +50,7 @@
     <div class="card shadow-sm h-100 border-danger">
       <div class="card-body">
         <div class="text-muted small text-uppercase">Overdue</div>
-        <div class="display-6 fw-bold text-danger">1</div>
+        <%= overdueCount %>
       </div>
     </div>
   </a>
@@ -85,62 +67,32 @@
         <tr><th>Gear</th><th>Member</th><th>Checked out</th><th>Status</th><th></th></tr>
       </thead>
       <tbody>
-        
-<!-- Checkout Row Start (one is marked; the rest repeat it) -->
-<tr>
-  <td><a href="gear-detail.html">MSR Lightning Ascent Snowshoes</a></td>
-  <td><a href="member-detail.html">Bruce Banner</a></td>
-  <td>2026-10-03</td>
-  <td>
 
-<!-- Due Badge Start (one is marked; the rest repeat it) -->
-<span class="badge bg-danger">Overdue (due 2026-10-11)</span>
-<!-- Due Badge End -->
+        <% checkedOut.forEach(function (checkout) { %>
+        <!-- Checkout Row Start -->
+        <tr>
+          <td><a href="/gear/<%= checkout.gear.id %>"><%= checkout.gear.name %></a></td>
+          <td><a href="/members/<%= checkout.member.id %>"><%= checkout.member.getFullName() %></a></td>
+          <td><%= checkout.checkedOutOn %></td>
+          <td>
 
-  </td>
-  <td class="text-end">
-    
-      <form method="POST" action="/checkouts/2/return" class="d-inline">
-        <button class="btn btn-outline-primary btn-sm">Mark returned</button>
-      </form>
-    
-  </td>
-</tr>
-<!-- Checkout Row End -->
-<tr>
-  <td><a href="gear-detail.html">REI Half Dome 2 Tent</a></td>
-  <td><a href="member-detail.html">Diana Prince</a></td>
-  <td>2026-10-10</td>
-  <td>
+        <!-- Due Badge Start -->
+        <% if (checkout.dueOn < today) { %>
+          <span class="badge bg-danger">Overdue (due <%= checkout.dueOn %>)</span>
+        <% } else { %>
+          <span class="badge bg-secondary">Due <%= checkout.dueOn %></span>
+        <% } %>
+        <!-- Due Badge End -->
 
-<span class="badge bg-secondary">Due 2026-10-15</span>
-
-  </td>
-  <td class="text-end">
-    
-      <form method="POST" action="/checkouts/1/return" class="d-inline">
-        <button class="btn btn-outline-primary btn-sm">Mark returned</button>
-      </form>
-    
-  </td>
-</tr>
-<tr>
-  <td><a href="gear-detail.html">Osprey Atmos 65 Backpack</a></td>
-  <td><a href="member-detail.html">Peter Parker</a></td>
-  <td>2026-10-12</td>
-  <td>
-
-<span class="badge bg-secondary">Due 2026-10-19</span>
-
-  </td>
-  <td class="text-end">
-    
-      <form method="POST" action="/checkouts/3/return" class="d-inline">
-        <button class="btn btn-outline-primary btn-sm">Mark returned</button>
-      </form>
-    
-  </td>
-</tr>
+          </td>
+          <td class="text-end">
+              <form method="POST" action="/checkouts/<%= checkout.id %>/return" class="d-inline">
+                <button class="btn btn-outline-primary btn-sm">Mark returned</button>
+              </form>
+          </td>
+        </tr>
+        <!-- Checkout Row End -->
+        <% }) %>
 
       </tbody>
     </table>
@@ -148,14 +100,6 @@
 <!-- Checkout Table End -->
 
 <!-- Bottom Start -->
-</main>
-<footer class="border-top py-3 mt-auto bg-light">
-  <div class="container small text-muted d-flex justify-content-between">
-    <span>Wasatch Gear Library &middot; Borrow it, use it, bring it back clean.</span>
-    <span>IS 5770/6770 Midterm</span>
-  </div>
-</footer>
-</body>
-</html>
+<%- include("partials/layout/bottom.ejs") %>
 <!-- Bottom End -->
 
