@@ -45,7 +45,7 @@ app.get('/', async (req, res) => {
         memberCount, 
         checkedOutCount: checkedOut.length,
         overdueCount,
-        notReturned,
+        checkedOut,
         today
     });
 });
